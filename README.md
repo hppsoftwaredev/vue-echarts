@@ -2,9 +2,17 @@
 
 > ECharts component for Vue.js.
 
+> [🇨🇳 中文版](./README.zh_CN.md)
+
 Built upon [ECharts](http://echarts.baidu.com/index.html) `v3.8.5`+ and depends on [Vue.js](https://vuejs.org/) `v2.2.6`+.
 
 ## Installation
+
+### npm
+
+```bash
+$ npm install vue-echarts
+```
 
 ### Manual
 
@@ -14,46 +22,27 @@ Just download `dist/vue-echarts.js` and include it in your HTML file:
 <script src="path/to/vue-echarts/dist/vue-echarts.js"></script>
 ```
 
-### npm
-
-```bash
-$ npm install vue-echarts
-```
-
-### bower
-
-```bash
-$ bower install vue-echarts
-```
-
-### manual
-
-Just download `dist/vue-echarts.js` and include it in your HTML file:
-
-```html
-<script src="path/to/vue-echarts/dist/vue-echarts.js"></script>
-```
-
 ## Usage
 
-### ES Modules with NPM & vue-loader (Recommended)
+### ES Modules with npm & vue-loader (Recommended)
 
 ```js
 import Vue from 'vue'
-import ECharts from 'vue-echarts/components/ECharts.vue'
+import ECharts from 'vue-echarts/components/ECharts'
 
 // import ECharts modules manually to reduce bundle size
 import 'echarts/lib/chart/bar'
 import 'echarts/lib/component/tooltip'
 
 // register component to use
+Vue.component('chart', ECharts)
 ```
 
-## Heads up
+## ⚠️ Heads up
 
 ### Importing the souce version
 
-If you are using `vue-cli` to create your project and you want to use the untranspiled component (import `vue-echarts/components/ECharts` rather than import `vue-echarts` directly, to optimize bundle size, which is recommended), the `webpack` template may exclude `node_modules` from files to be transpiled by Babel. To fix this problem, try change `build/webpack.base.conf.js` like this:
+If you are using vue-cli to create your project and you want to use the untranspiled component (import `vue-echarts/components/ECharts` rather than import vue-echarts directly, to optimize bundle size, which is recommended), Vue's webpack template may exclude `node_modules` from files to be transpiled by Babel. To fix this problem, try change `build/webpack.base.conf.js` like this:
 
 For webpack 1.x:
 
@@ -84,7 +73,7 @@ For webpack 2+:
 
 If you are using bare webpack config, just do similar modifications make it work.
 
-### CommonJS with NPM without ES Next support
+### CommonJS with npm
 
 ```js
 var Vue = require('vue')
@@ -94,13 +83,12 @@ var ECharts = require('vue-echarts')
 
 // or with vue-loader you can require the src directly
 // and import ECharts modules manually to reduce bundle size
-var ECharts = require('vue-echarts/components/ECharts.vue')
+var ECharts = require('vue-echarts/components/ECharts')
 require('echarts/lib/chart/bar')
 require('echarts/lib/component/tooltip')
 
 // register component to use
 ```
-
 
 ### AMD
 
@@ -120,7 +108,7 @@ require(['vue', 'vue-echarts'], function (Vue, ECharts) {
 
 ### Global variable
 
-The component class is exposed as `window.VueECharts`.
+The component is exposed as `window.VueECharts`.
 
 ```js
 // register component to use
@@ -218,17 +206,17 @@ See more examples [here](https://github.com/Justineo/vue-echarts/tree/master/dem
 
 * `watchShallow` (default: `false`)
 
-  This prop is used to turn off the default deep watch for `options` prop. For charts with large amount of data, you may need to set this prop so that Vue only watches the `options` prop itself instead of watching all its properties inside. To trigger the rerender of the chart, you have to change the root reference to `option` prop itself, or you can manually manage data via the `mergeOptions` method.
+  This prop is used to turn off the default deep watch for `options` prop. For charts with large amount of data, you may need to set this prop so that Vue only watches the `options` prop itself instead of watching all its properties inside. To trigger the rerender of the chart, you have to change the root reference to `options` prop itself, or you can manually manage data via the `mergeOptions` method (chart data won't be synchronized with `options` prop when doing this).
 
 ### Computed
 
 * `width` **[readonly]**
 
-  Used to retrieve the current width of the chart instance.
+  Used to retrieve the current width of the ECharts instance.
 
 * `height` **[readonly]**
 
-  Used to retrieve the current height of the chart instance.
+  Used to retrieve the current height of the ECharts instance.
 
 * `computedOptions` **[readonly]**
 
@@ -238,7 +226,7 @@ See more examples [here](https://github.com/Justineo/vue-echarts/tree/master/dem
 
 * `mergeOptions` (use `setOption` in ECharts under the hood)
 
-  *Provides a better method name to describe the actual behavior of `setOption.`*
+  *Provides a better method name to describe the actual behavior of `setOption`.*
 
 * `resize`
 * `dispatchAction`
